@@ -7,7 +7,6 @@ func Index(s string, toFind string) int {
 	for i := 0; i < len(toSearchFor); i++ {
 		if toSearchFor[i] == character {
 			ind = i
-			break
 		}
 	}
 	return ind
