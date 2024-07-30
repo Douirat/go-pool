@@ -7,7 +7,6 @@ func AlphaCount(s string) int {
 		if d[i] >= 65 && d[i] <= 90 || d[i] >= 97 && d[i] <= 122 {
 			count++
 		}
-
 	}
 	return count
 }
