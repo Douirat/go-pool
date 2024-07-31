@@ -9,7 +9,7 @@ func isUpper(r rune) bool {
 }
 
 func isNum(r rune) bool {
-	return r >= 48 && r <= 53
+	return r >= 48 && r <= 57
 }
 
 func isAlfa(r rune) bool {
