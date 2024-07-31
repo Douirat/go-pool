@@ -13,7 +13,7 @@ func isNum(r rune) bool {
 }
 
 func isAlfa(r rune) bool {
-	return (r >= 65 && r <= 90) || (r >= 97 && r <= 122) || (r >= 48 && r <= 53)
+	return (r >= 65 && r <= 90) || (r >= 97 && r <= 122) || (r >= 48 && r <= 57)
 }
 
 func Capitalize(s string) string {
