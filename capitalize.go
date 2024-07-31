@@ -24,7 +24,7 @@ func Capitalize(s string) string {
 
 	for i := 1; i < len(s); i++ {
 		if !isAlfa(str_to_rune[i-1]) {
-			if !isNum(str_to_rune[i]) || !isNum(str_to_rune[i-1]) {
+			if !isNum(str_to_rune[i]) || !isAlfa(str_to_rune[i-1]) {
 				if isLower(str_to_rune[i]) {
 					str_to_rune[i] -= 32
 				}
