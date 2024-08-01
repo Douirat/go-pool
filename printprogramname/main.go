@@ -12,5 +12,5 @@ func main() {
 			break
 		}
 	}
-	println(args)
+	os.Stdout.WriteString(args + "\n")
 }
