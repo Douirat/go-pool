@@ -1,10 +1,11 @@
 package main
 
 import (
-    "fmt"
-    "os"
+	"fmt"
+	"os"
+	"path/filepath"
 )
 
 func main() {
-    fmt.Println(os.Args[0])
+	fmt.Println(filepath.Base(os.Args[0]))
 }
