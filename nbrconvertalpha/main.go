@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 )
 
@@ -59,12 +58,12 @@ func isUpper(arguments []string) bool {
 func Display(Runes []rune) {
 	for _, v := range Runes {
 		if int(v) >= 97 && int(v) <= 122 || int(v) >= 65 && int(v) <= 90 {
-			fmt.Printf("%c", v)
+			os.Stdout.Write([]byte{byte(v)})
 		} else {
-			fmt.Printf("%c", ' ')
+			os.Stdout.Write([]byte{byte(32)})
 		}
 	}
-	fmt.Printf("\n")
+	os.Stdout.Write([]byte{'\n'})
 }
 
 func main() {
