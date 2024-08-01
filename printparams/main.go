@@ -6,7 +6,7 @@ import (
 
 func main() {
 	args := os.Args[1:]
-	for i := len(args) - 1; i >= 0; i-- {
+	for i := 0; i < len(args); i++ {
 		os.Stdout.WriteString(string(args[i]) + "\n")
 	}
 }
