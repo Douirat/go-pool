@@ -5,7 +5,7 @@ func SplitWhiteSpaces(s string) []string {
 	sub_str := ""
 	for i := 0; i < len(s); i++ {
 		switch {
-		case (rune(s[i]) == 9 || rune(s[i]) == 32 || rune(s[i]) == 10):
+		case ((rune(s[i]) == 9 || rune(s[i]) == 32 || rune(s[i]) == 10) && sub_str != ""):
 			fin_str = append(fin_str, sub_str)
 			sub_str = ""
 		case (i == len(s)-1):
