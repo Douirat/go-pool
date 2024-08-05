@@ -1,27 +1,10 @@
 package main
 
-import (
-	"github.com/01-edu/z01"
-)
+import "os"
 
 type point struct {
 	x int
 	y int
-}
-
-func print_itoa(nbr int) {
-	var x int
-	var y int
-	var arr []int
-	for nbr != 0 {
-		x = nbr % 10
-		y = 48 + x
-		arr = append(arr, y)
-		nbr /= 10
-	}
-	for i := len(arr) - 1; i >= 0; i-- {
-		z01.PrintRune(rune(arr[i]))
-	}
 }
 
 func setPoint(ptr *point) {
@@ -29,13 +12,25 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
+func print_itoa(x int) {
+	var buf [20]byte
+	i := 19
+	for x > 0 {
+		buf[i] = byte(x%10 + '0')
+		x /= 10
+		i--
+	}
+	os.Stdout.Write(buf[i:])
+}
+
 func main() {
 	points := point{}
 
 	setPoint(&points)
+
+	os.Stdout.Write([]byte("x = "))
 	print_itoa(points.x)
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
+	os.Stdout.Write([]byte(", y = "))
 	print_itoa(points.y)
-	z01.PrintRune('\n')
+	os.Stdout.Write([]byte("\n"))
 }
