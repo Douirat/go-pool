@@ -12,25 +12,33 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-func print_itoa(x int) {
+func printInt(x int) {
+	if x == 0 {
+		os.Stdout.WriteString("0")
+		return
+	}
+	if x < 0 {
+		os.Stdout.WriteString("-")
+		x = -x
+	}
 	var buf [20]byte
-	i := 19
+	i := len(buf) - 1
 	for x > 0 {
-		buf[i] = byte(x%10 + '0')
+		buf[i] = byte(x%10) + '0'
 		x /= 10
 		i--
 	}
-	os.Stdout.Write(buf[i:])
+	os.Stdout.WriteString(string(buf[i:]))
 }
 
 func main() {
-	points := point{}
+	points := &point{}
 
-	setPoint(&points)
+	setPoint(points)
 
-	os.Stdout.Write([]byte("x = "))
-	print_itoa(points.x)
-	os.Stdout.Write([]byte(", y = "))
-	print_itoa(points.y)
-	os.Stdout.Write([]byte("\n"))
+	os.Stdout.WriteString("x = ")
+	printInt(points.x)
+	os.Stdout.WriteString(", y = ")
+	printInt(points.y)
+	os.Stdout.WriteString("\n")
 }
