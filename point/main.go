@@ -2,7 +2,7 @@ package main
 
 import "github.com/01-edu/z01"
 
-const s = "x = 42, y = 21"
+const s = "x = 42, y = 21\n"
 
 func main() {
 	for _, v := range s {
