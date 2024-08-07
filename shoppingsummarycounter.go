@@ -1,20 +1,25 @@
 package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
-	summary := make(map[string]int)
-	sub_str := ""
-	for _, v := range str {
-		if v == ' ' {
-			if sub_str != "" {
-				summary[sub_str]++
-				sub_str = ""
-			}
+	myMap := make(map[string]int)
+	mySlice := strToSlice(str)
+	for i := 0; i < len(mySlice); i++ {
+		myMap[mySlice[i]]++
+	}
+	return myMap
+}
+
+func strToSlice(str string) []string {
+	slice := []string{}
+	s := ""
+	for _, c := range str {
+		if c == ' ' {
+			slice = append(slice, s)
+			s = ""
 		} else {
-			sub_str += string(v)
+			s += string(c)
 		}
 	}
-	if sub_str != "" {
-		summary[sub_str]++
-	}
-	return summary
+	slice = append(slice, s)
+	return slice
 }
