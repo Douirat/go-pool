@@ -1,14 +1,16 @@
 package piscine
 
 func Compact(ptr *[]string) int {
-	der := *ptr
+	slice := *ptr
+	result := make([]string, 0, len(slice))
 	count := 0
-	for i := 0; i < len(der); i++ {
-		if (der)[i] == "" || (der)[i] == " " {
+	for _, str := range slice {
+		if str != "" && str != " " {
+			result = append(result, str)
+		} else {
 			count++
-			der = append(der[:i], der[i+1:]...)
 		}
 	}
-	*ptr = der
+	*ptr = result
 	return count
 }
