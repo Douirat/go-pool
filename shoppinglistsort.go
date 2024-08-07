@@ -1,12 +1,13 @@
 package piscine
 
 func ShoppingListSort(slice []string) []string {
-	for i := 1; i < len(slice); i++ {
-		if len(slice[i]) <= len(slice[i-1]) {
-			slice[i], slice[i-1] = slice[i-1], slice[i]
-			i = 0
+	n := len(slice)
+	for i := 0; i < n; i++ {
+		for j := 0; j < n-i-1; j++ {
+			if len(slice[j]) > len(slice[j+1]) {
+				slice[j], slice[j+1] = slice[j+1], slice[j]
+			}
 		}
 	}
-
 	return slice
 }
