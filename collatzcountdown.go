@@ -1,15 +1,14 @@
 package piscine
 
 func CollatzCountdown(start int) int {
-	end := start
 	count := 0
-	for end != 1 {
-		count++
-		if end%2 == 0 {
-			end /= 2
+	for start != 1 {
+		if start%2 == 0 {
+			start = start / 2
 		} else {
-			end = end*3 + 1
+			start = (3 * start) + 1
 		}
+		count++
 	}
 	return count
 }
