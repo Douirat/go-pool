@@ -12,6 +12,7 @@ func comeCheck(s []string) {
 	for _, val := range s {
 		if val == "01" || val == "galaxy" || val == "galaxy 01" {
 			fmt.Println("Alert!!!")
+			break
 		}
 	}
 }
