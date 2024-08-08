@@ -1,13 +1,26 @@
 package piscine
 
-import "fmt"
+import "github.com/01-edu/z01"
 
 func DescendComb() {
-	for i := 99; i >= 10; i-- {
-		for j := i - 1; j >= 10; j-- {
-			fmt.Printf("%02d %02d", i, j)
-			if i != 11 || j != 11 {
-				fmt.Print(", ")
+	for i := '9'; i >= '0'; i-- {
+		for j := '9'; j >= '0'; j-- {
+			for k := '9'; k >= '0'; k-- {
+				for l := '9'; l >= '0'; l-- {
+					if i > k || i == k && j > l {
+						z01.PrintRune(i)
+						z01.PrintRune(j)
+						z01.PrintRune(' ')
+						z01.PrintRune(k)
+						z01.PrintRune(l)
+						if i == '0' && j == '1' && k == '0' && l == '0' {
+							continue
+						} else {
+							z01.PrintRune(',')
+							z01.PrintRune(' ')
+						}
+					}
+				}
 			}
 		}
 	}
