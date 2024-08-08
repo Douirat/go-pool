@@ -1,30 +1,35 @@
 package piscine
 
 func Max(arr []int) int {
-	var max int
-	for i, v := range arr {
-		max = v
-		for j := 0; j < len(arr); j++ {
-			if i != j && arr[j] > max {
-				max = arr[j]
-			}
+	if len(arr) == 0 {
+		return 0
+	}
+	max := arr[0]
+	for _, v := range arr {
+		if v > max {
+			max = v
 		}
 	}
-	return max + 1
+	return max
 }
 
 func Unmatch(a []int) int {
-	matched := -1
-	max := Max(a)
-	count_arr := make([]int, max)
-	for i := 0; i < len(a); i++ {
-		count_arr[a[i]]++
+	if len(a) == 0 {
+		return -1
 	}
+
+	max := Max(a)
+	count_arr := make([]int, max+1)
+
+	for _, value := range a {
+		count_arr[value]++
+	}
+
 	for i, v := range count_arr {
-		if v != 0 && v%2 == 1 {
-			matched = i
-			break
+		if v%2 == 1 {
+			return i
 		}
 	}
-	return matched
+
+	return -1
 }
