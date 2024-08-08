@@ -10,18 +10,18 @@ func Max(arr []int) int {
 			}
 		}
 	}
-	return max
+	return max + 1
 }
 
 func Unmatch(a []int) int {
 	matched := -1
 	max := Max(a)
-	count_arr := make([]int, max+1)
+	count_arr := make([]int, max)
 	for i := 0; i < len(a); i++ {
 		count_arr[a[i]]++
 	}
 	for j := 0; j < len(count_arr); j++ {
-		if count_arr[j]%2 == 1 {
+		if count_arr[j] != 0 && count_arr[j]%2 == 1 {
 			matched = j
 			break
 		}
