@@ -2,8 +2,8 @@ package piscine
 
 func Max(arr []int) int {
 	var max int
-	for i := 0; i < len(arr); i++ {
-		max = arr[i]
+	for i, v := range arr {
+		max = v
 		for j := 0; j < len(arr); j++ {
 			if i != j && arr[j] > max {
 				max = arr[j]
@@ -20,9 +20,9 @@ func Unmatch(a []int) int {
 	for i := 0; i < len(a); i++ {
 		count_arr[a[i]]++
 	}
-	for j := 0; j < len(count_arr); j++ {
-		if count_arr[j] != 0 && count_arr[j]%2 == 1 {
-			matched = j
+	for i, v := range count_arr {
+		if v != 0 && v%2 == 1 {
+			matched = i
 			break
 		}
 	}
