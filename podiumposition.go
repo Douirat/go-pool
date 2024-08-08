@@ -1,10 +1,12 @@
 package piscine
 
 func PodiumPosition(podium [][]string) [][]string {
-	for i := 1; i < len(podium); i++ {
-		if podium[i][0][0] < podium[i-1][0][0] {
-			podium[i-1], podium[i] = podium[i], podium[i-1]
-			i = 0
+	n := len(podium)
+	for i := 1; i < n; i++ {
+		for j := 0; j < n-i; j++ {
+			if podium[j][0] > podium[j+1][0] {
+				podium[j][0], podium[j+1][0] = podium[j+1][0], podium[j][0]
+			}
 		}
 	}
 	return podium
