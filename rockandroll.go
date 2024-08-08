@@ -11,7 +11,7 @@ func RockAndRoll(n int) string {
 	case (n%3 == 0):
 		return "roll\n"
 	default:
-		return "error: non divisible"
+		return "error: non divisible\n"
 
 	}
 }
