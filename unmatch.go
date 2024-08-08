@@ -1,18 +1,31 @@
 package piscine
 
-func Unmatch(a []int) int {
-	// Create a map to count occurrences of each number
-	countMap := make(map[int]int)
-	// Count each number's occurrences
-	for _, num := range a {
-		countMap[num]++
-	}
-	// Find the number with an odd count
-	for num, count := range countMap {
-		if count%2 != 0 {
-			return num
+func Max(arr []int) int {
+	var max int
+	for i := 0; i < len(arr); i++ {
+		max = arr[i]
+		for j := 0; j < len(arr); j++ {
+			if i != j && arr[j] > max {
+				max = arr[j]
+			}
 		}
 	}
-	// If all numbers have even counts, return -1
-	return -1
+	return max
+}
+
+func Unmatch(a []int) int {
+	matched := -1
+	max := Max(a)
+	count_arr := make([]int, max+1)
+	for i := 0; i < len(a); i++ {
+		count_arr[a[i]]++
+	}
+
+	for j := 0; j < len(count_arr); j++ {
+		if count_arr[j] != 0 && count_arr[j]%2 == 1 {
+			matched = count_arr[j]
+			break
+		}
+	}
+	return matched
 }
