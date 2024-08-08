@@ -20,10 +20,9 @@ func Unmatch(a []int) int {
 	for i := 0; i < len(a); i++ {
 		count_arr[a[i]]++
 	}
-
 	for j := 0; j < len(count_arr); j++ {
-		if count_arr[j] != 0 && count_arr[j]%2 == 1 {
-			matched = count_arr[j]
+		if count_arr[j]%2 == 1 {
+			matched = j
 			break
 		}
 	}
