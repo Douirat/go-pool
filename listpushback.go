@@ -11,7 +11,6 @@ type List struct {
 }
 
 func ListPushBack(l *List, data interface{}) {
-
 	if l.Head == nil {
 		l.Head = &NodeL{data, nil}
 		l.Tail = l.Head
