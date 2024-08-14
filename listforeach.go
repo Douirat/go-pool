@@ -6,7 +6,6 @@ func ListForEach(l *List, f func(*NodeL)) {
 		f(temp)
 		temp = temp.Next
 	}
-
 }
 
 func Add2_node(node *NodeL) {
